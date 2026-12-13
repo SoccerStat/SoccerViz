@@ -1,5 +1,6 @@
 with team_a as (
     SELECT
+        "Season",
         "Competition",
         "Team" as "Club",
         "Opponent",
@@ -19,6 +20,7 @@ with team_a as (
 ),
 team_b as (
     SELECT
+        "Season",
         "Competition",
         "Team" as "Club",
         "Opponent",
@@ -38,6 +40,7 @@ team_b as (
 ),
 neutral as (
     SELECT
+        "Season",
         "Competition",
         "Team" || ' - ' || "Opponent" as "Face-to-Face",
         "Matches",
@@ -56,6 +59,7 @@ neutral as (
 ),
 both_sides as (
     select
+        a."Season",
         a."Competition",
         a."Club" || ' - ' || b."Club"         as "Face-to-Face",
         a."Matches"       + b."Matches"       as "Matches",
@@ -69,9 +73,11 @@ both_sides as (
     on a."Club" = b."Opponent"
     and a."Opponent" = b."Club"
     and a."Competition" = b."Competition"
+    and a."Season" = b."Season"
 ),
 all_matches as (
     SELECT
+        "Season",
         "Competition",
         "Team" || ' - ' || "Opponent" as "Face-to-Face",
         "Matches",
