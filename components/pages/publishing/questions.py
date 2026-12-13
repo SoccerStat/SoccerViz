@@ -9,10 +9,10 @@ from datetime import datetime
 import pandas as pd
 import streamlit as st
 
-from components.pages.instagram_publishing.automated import client
-from components.pages.instagram_publishing.automated.decisions import clarify_entities
-from components.pages.instagram_publishing.automated.panel import _chrono, _duration, _health_bar, _model_name, _power_badge
-from components.pages.instagram_publishing.automated.styles import badge, esc, inject_css, stepper
+from components.pages.publishing.automated import client
+from components.pages.publishing.automated.decisions import clarify_entities
+from components.pages.publishing.automated.panel import _chrono, _duration, _health_bar, _model_name, _power_badge
+from components.pages.publishing.automated.styles import badge, esc, inject_css, stepper
 
 STEPS = ["Question", "Entités", "Résultat"]
 QUESTIONS_KEY = "automated_publishing__questions"  # {id: question}, in asking order
